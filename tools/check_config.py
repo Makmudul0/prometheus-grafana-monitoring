@@ -49,7 +49,8 @@ def main():
 
     prometheus = read("prometheus/prometheus.yml")
     for target in re.findall(r"-\s+([a-z0-9-]+):\d+", prometheus):
-        if target not in services:
+        # localhost is fine here because prometheus scrapes itself
+        if target != "localhost" and target not in services:
             errors.append(f"prometheus target {target} is not a compose service")
 
     if "alerts.yml" not in prometheus:
